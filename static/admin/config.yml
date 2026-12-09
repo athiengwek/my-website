@@ -3,8 +3,9 @@ backend:
   repo: athiengwek/my-website
   branch: main # Branch to update (optional; defaults to master)
   site_domain: athiengwek.com
-  base_url: https://www.athiengwek.com
   auth_endpoint: /api/auth
+
+local_backend: true
 
 media_folder: static/img
 
@@ -12,12 +13,14 @@ media_folder: static/img
 public_folder: "https://media.athiengwek.com"
 
 # Use S3 / R2 for media storage instead of saving files inside static/
+# media_library:
+#   name: s3
+#   config:
+#     bucket: my-website-media
+#     region: auto
+#     endpoint: "/api/upload"
 media_library:
-  name: s3
-  config:
-    bucket: my-website-media
-    region: auto
-    endpoint: "/api/upload"
+  name: r2
 
 collections:
   - name: 'blog'
@@ -32,3 +35,55 @@ collections:
       - { label: 'Publish Date', name: 'date', widget: 'datetime' }
       - { label: 'Description', name: 'description', widget: 'string' }
       - { label: 'Body', name: 'body', widget: 'markdown' }
+  - name: 'photography_section'
+    label: 'Photography Section'
+    files:
+      - name: 'settings'
+        label: 'Section Settings'
+        file: 'content/photography/_index.md'
+        fields:
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Description', name: 'description', widget: 'text', required: false }
+          - { label: 'Featured on homepage', name: 'featured', widget: 'boolean', default: false }
+          - label: 'Navigation'
+            name: 'menu'
+            widget: 'object'
+            fields:
+              - label: 'Navigation name'
+                name: 'main'
+                widget: 'object'
+                fields:
+                  - { label: 'Name', name: 'name', widget: 'string' }
+                  - { label: 'Weight', name: 'weight', widget: 'number' }
+  - name: 'photography'
+    label: 'Photography'
+    label_singular: 'Album'
+    folder: 'content/photography'
+    create: true
+    nested:
+      depth: 2
+      summary: '{{title}}'
+      subfolders: true
+    meta:
+      path:
+        widget: string
+        label: 'Album path'
+        index_file: 'index'
+    filter:
+      field: cms_type
+      value: album
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Description', name: 'description', widget: 'text', required: false }
+      - { label: 'Featured on homepage', name: 'featured', widget: 'boolean', default: false }
+      - { label: 'Publish Date', name: 'date', widget: 'datetime', required: false }
+      - label: 'Photographs'
+        name: 'images'
+        widget: 'list'
+        label_singular: 'Photograph'
+        summary: '{{fields.image}}'
+        field:
+          label: 'Image'
+          name: 'image'
+          widget: 'image'
+      - { label: 'Content type', name: 'cms_type', widget: 'hidden', default: 'album' }

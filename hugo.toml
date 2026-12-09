@@ -1,3 +1,25 @@
 baseURL = 'https://www.athiengwek.com/'
-languageCode = 'en-us'
 title = "Athieng's Home"
+
+locale = 'en-us'
+defaultContentLanguage = "en"
+
+theme = "gallery"
+
+[pagination]
+pagerSize = 9
+
+[params]
+authorBio = "(A little about me)"
+slogan = "(A personal collection of stories and moments.)"
+
+[params.author]
+name = "Author Name"
+email = "[EMAIL_ADDRESS]"
+
+[taxonomies]
+tag = "tags"
+category = "categories"
+
+[outputs]
+home = ["HTML", "RSS"]

@@ -1,0 +1,10 @@
+name = "my-website"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-04"
+
+account_id = "856b066de69cf0921e3249e2d1b4a255"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "my-website-media"
+remote = true

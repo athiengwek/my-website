@@ -1,0 +1,55 @@
+
+{{ $gallery := "" }}
+
+{{ $localImages := where (.Resources.ByType "image") "Params.hidden" "ne" true }}
+{{ $images := slice }}
+
+{{/* Include local page-bundle images */}}
+{{ range $localImages }}
+  {{ $images = $images | append . }}
+{{ end }}
+
+{{/* Fetch R2 images as Hugo image resources */}}
+{{ range .Params.images }}
+  {{ $remoteImage := resources.GetRemote . }}
+  {{ $images = $images | append $remoteImage }}
+{{ end }}
+
+{{ if gt (len $images) 0 }}
+  {{ $covers := where $localImages "Params.cover" "eq" true }}
+  {{ $cover := "" }}
+
+  {{ if gt (len $covers) 0 }}
+    {{ $cover = index $covers 0 }}
+  {{ end }}
+
+  {{ $featured := $cover | default ((.Resources.ByType "image").GetMatch (.Params.featured_image | default "*feature*")) | default (index $images 0) }}
+
+  {{ $thumbnail := $featured.Filter (slice images.AutoOrient (images.Process "fit 600x600")) }}
+  {{ $color := index $thumbnail.Colors 0 | default "transparent" }}
+
+  {{ $imageCount := 0 }}
+  {{ $albumCount := 0 }}
+
+  {{ if .IsPage }}
+    {{ $imageCount = len $images }}
+  {{ else }}
+    {{ range where .RegularPagesRecursive "Params.private" "ne" true }}
+      {{ $albumCount = add $albumCount 1 }}
+      {{ $localCount := len (where (.Resources.ByType "image") "Params.hidden" "ne" true) }}
+      {{ $remoteCount := len .Params.images }}
+      {{ $imageCount = add $imageCount (add $localCount $remoteCount) }}
+    {{ end }}
+  {{ end }}
+
+  {{ $gallery = dict
+    "page" $
+    "images" $images
+    "thumbnail" $thumbnail
+    "color" $color
+    "albumCount" $albumCount
+    "imageCount" $imageCount
+  }}
+{{ end }}
+
+{{ return $gallery }}

@@ -1,13 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Content Manager</title>
-  </head>
-  <body>
-    <!-- Include the script that builds the page and powers Netlify CMS -->
-    <link rel="stylesheet" href="/admin/dark.css">
-    <script src="https://unpkg.com/decap-cms@3.1.0-beta.5/dist/decap-cms.js"></script>
-  </body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Content Manager</title>
+    </head>
+    <body>
+        <link rel="stylesheet" href="/admin/dark.css" />
+
+        <script>
+            window.CMS_MANUAL_INIT = true;
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.18.0/dist/decap-cms.js"></script>
+        <script src="/admin/r2-media-library.js"></script>
+
+        <script>
+            fetch("/")
+                .then((response) => response.text())
+                .then((html) => {
+                    const document = new DOMParser().parseFromString(
+                        html,
+                        "text/html",
+                    );
+                    const stylesheet = document.querySelector(
+                        'link[rel="stylesheet"]',
+                    );
+
+                    if (stylesheet) {
+                        CMS.registerPreviewStyle(stylesheet.href);
+                    }
+
+                    window.initCMS();
+
+                    // const isLocal =
+                    //     window.location.hostname === "localhost" ||
+                    //     window.location.hostname === "127.0.0.1";
+                    // window.initCMS({
+                    //     config: {
+                    //         backend: isLocal
+                    //             ? {
+                    //                   name: "proxy",
+                    //                   proxy_url: "http://localhost:8081/api/v1",
+                    //               }
+                    //             : {
+                    //                   base_url: window.location.origin,
+                    //               },
+                    //     },
+                    // });
+                });
+        </script>
+    </body>
 </html>

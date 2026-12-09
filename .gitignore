@@ -1,0 +1,13 @@
+# Local secrets
+.dev.vars
+
+.env
+.env.*
+!.env.example
+
+# Local development files
+.hugo_build.lock
+.wrangler/
+node_modules/
+public/
+resources/
